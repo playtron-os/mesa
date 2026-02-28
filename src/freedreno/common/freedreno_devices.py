@@ -1021,6 +1021,7 @@ a7xx_gen2 = GPUProps(
     )
 
 a7xx_gen3 = GPUProps(
+        r8_tiling_quirk = True,
         has_event_write_sample_count = True,
         load_inline_uniforms_via_preamble_ldgk = True,
         load_shader_consts_via_preamble = True,

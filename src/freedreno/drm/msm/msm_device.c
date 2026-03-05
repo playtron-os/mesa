@@ -66,6 +66,12 @@ msm_device_new(int fd, drmVersionPtr version)
       }
    }
 
+   /* Enable threaded submit so the DRM_MSM_GEM_SUBMIT ioctl runs on a
+    * background thread, avoiding blocking the main thread during
+    * eglCreateSync / batch flush.
+    */
+   util_queue_init(&dev->submit_queue, "sq", 8, 1, 0, NULL);
+
    dev->bo_size = sizeof(struct msm_bo);
 
    return dev;
